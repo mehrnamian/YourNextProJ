@@ -147,9 +147,21 @@ def test_scan_caps_files_fetched_per_repository() -> None:
 
     paths, contents = _fetch_allowlisted_contents(client, repository, tree)  # type: ignore[arg-type]
 
-    assert len(paths) == 12
+    assert len(paths) == 10
     assert len(contents) == 10
     assert len(client.calls) == 10
+    assert all(path.startswith("services/") for path in paths)
+
+
+def test_allowlisted_paths_exclude_source_and_include_test_files() -> None:
+    from workers.analysis.scanner import _is_allowlisted
+
+    assert _is_allowlisted("pyproject.toml")
+    assert _is_allowlisted("tests/test_api.py")
+    assert _is_allowlisted("src/api.test.ts")
+    assert _is_allowlisted(".github/workflows/ci.yml")
+    assert _is_allowlisted("k8s/deployment.yaml")
+    assert not _is_allowlisted("src/application.py")
 
 
 def test_worker_analysis_forbids_direct_print_and_logging_calls() -> None:

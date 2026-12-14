@@ -2,9 +2,10 @@
 
 ## Status
 
-**In progress.** Automated implementation checks pass. GitHub API usage, hand-labeled
-evidence accuracy, and workflow dispatch timing have not yet been measured. No scan
-has been run against a GitHub account.
+**In progress: implementation complete, live measurements blocked.** Automated
+implementation checks pass. GitHub API usage, hand-labeled evidence accuracy, and
+workflow dispatch timing have not yet been measured. No scan has been run against a
+GitHub account.
 
 Stage 1 implementation is available on the `feat/stage1-scan-spike` branch. The
 workflow must be merged into the default branch before it can be dispatched there.
@@ -30,6 +31,11 @@ secrets as described in the [scan runbook](../../spikes/stage1/RUNBOOK.md).
 - GitHub Actions CI: passed on the Stage 1 branch in workflow run
   [39700891094](https://github.com/mehrnamian/YourNextProJ/actions/runs/39700891094).
 - The Actions scan workflow has not been dispatched.
+- Evidence extraction now records file-pattern matches only for allowlisted files that
+  were actually fetched. Test files, workflows, Kubernetes manifests, IaC, and Docker
+  configuration are included in the allowlist; unrelated source files are excluded.
+- The workflow timing utility now allows the workflow's full 15-minute timeout window
+  instead of treating 180 seconds as a complete dispatch wait.
 
 ## Data handling and implementation
 
@@ -58,3 +64,11 @@ secrets as described in the [scan runbook](../../spikes/stage1/RUNBOOK.md).
 Use the runbook to configure the App, run the scan, hand-label public repositories,
 compare results, and measure Actions dispatch timing. Update each criterion above with
 the measured value and supporting evidence before deciding whether Stage 1 is complete.
+
+Current external blockers:
+
+- The Stage 1 branch has not been merged into the default branch.
+- `gh` is not installed or authenticated in this environment.
+- `APP_ID`, `PRIVATE_KEY`, and `INSTALLATION_ID` are not configured.
+- The live label set currently contains three pilot repositories, not the plan's
+  minimum set of 20 public repositories.

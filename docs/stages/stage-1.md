@@ -25,7 +25,7 @@ secrets as described in the [scan runbook](../../spikes/stage1/RUNBOOK.md).
 
 ## Validation performed
 
-- Python 3.12.3: 21 automated tests passed locally.
+- Python 3.12.3: 20 automated tests passed locally.
 - Ruff lint: passed.
 - Mypy type checking: passed.
 - GitHub Actions CI: passed on the Stage 1 branch in workflow run

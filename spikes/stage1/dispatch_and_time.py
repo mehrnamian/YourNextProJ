@@ -77,7 +77,7 @@ def _run_ids(ref: str) -> set[int]:
 
 
 def _wait_for_new_run(previous_ids: set[int], ref: str) -> dict[str, Any]:
-    deadline = time.monotonic() + 180
+    deadline = time.monotonic() + (15 * 60)
     while time.monotonic() < deadline:
         runs = _gh_json(
             [

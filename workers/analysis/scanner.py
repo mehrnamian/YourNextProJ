@@ -38,6 +38,7 @@ ALLOWED_BASENAMES = {
     "docker-compose.yaml",
     "compose.yml",
     "compose.yaml",
+    "dbt_project.yml",
 }
 
 
@@ -165,7 +166,6 @@ def _fetch_allowlisted_contents(
         size = item.get("size")
         if not isinstance(path, str) or not isinstance(size, int) or size < 0:
             continue
-        paths.append(path)
         if size <= MAX_FILE_BYTES and _is_allowlisted(path):
             candidates.append((_file_priority(path), path, size))
     for _, path, _ in sorted(candidates)[:MAX_FILES_PER_REPOSITORY]:
@@ -173,6 +173,7 @@ def _fetch_allowlisted_contents(
             content = client.get_file_contents(repository, path)
         except NotModified:
             content = client.get_file_contents(repository, path, conditional=False)
+        paths.append(path)
         contents[path] = content
     return paths, contents
 
@@ -183,6 +184,14 @@ def _is_allowlisted(path: str) -> bool:
     if basename in ALLOWED_BASENAMES:
         return True
     if normalized.startswith(".github/workflows/") and basename.endswith((".yml", ".yaml")):
+        return True
+    if normalized.startswith(("k8s/", "kubernetes/")) and basename.endswith((".yml", ".yaml")):
+        return True
+    if basename.endswith((".test.js", ".test.ts", ".spec.js", ".spec.ts")):
+        return True
+    if basename.startswith("test_") and basename.endswith(".py"):
+        return True
+    if normalized.startswith("tests/") and basename.endswith((".py", ".js", ".ts")):
         return True
     return normalized.endswith((".tf", ".tfvars", ".bicep")) or (
         basename.startswith("dockerfile") or basename.startswith("docker-compose.")

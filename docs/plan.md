@@ -69,7 +69,14 @@ repository. Use GraphQL to paginate installation repository metadata. Use ETags 
 requests. Inspect repository trees and a small, allowlisted set of files for languages,
 dependency manifests, infrastructure-as-code, Docker configuration, CI workflows,
 test files, and topics. Hand-label 20 public repositories, trigger workflow scans, and
-measure the results.
+measure the results. For the initial minimal full-cycle implementation test, an
+approved waiver uses the three registered public repositories instead of 20 to speed
+implementation. This smaller sample validates the end-to-end path only; it does not
+provide a representative accuracy estimate. Record the waiver and measured results in
+[the Stage 1 report](./stages/stage-1.md). For this minimal test, the 50-repository
+rate-limit validation and Actions dispatch-timing measurement are also explicitly
+waived; those waivers do not establish scale or latency performance. The public-only
+sample does not validate access to private repositories.
 
 **Starting exit targets:**
 

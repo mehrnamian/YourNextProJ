@@ -116,6 +116,27 @@ def test_scan_pipeline_logs_no_source_or_repository_identifiers(
     assert feature["evidence"][0]["competency_key"] == "api-fastapi"
 
 
+def test_scan_runner_suppresses_httpx_request_urls(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    from spikes.stage1.run_scan import _configure_logging
+
+    httpx_logger = logging.getLogger("httpx")
+    previous_level = httpx_logger.level
+    try:
+        _configure_logging()
+        with caplog.at_level(logging.INFO):
+            httpx_logger.info(
+                "HTTP Request: GET "
+                "https://api.github.com/repos/SENTINEL_REPO_NAME/SENTINEL_PATH"
+            )
+    finally:
+        httpx_logger.setLevel(previous_level)
+
+    assert "SENTINEL_REPO_NAME" not in caplog.text
+    assert "SENTINEL_PATH" not in caplog.text
+
+
 def test_scan_caps_files_fetched_per_repository() -> None:
     from workers.analysis.github_client import Repository
     from workers.analysis.scanner import _fetch_allowlisted_contents

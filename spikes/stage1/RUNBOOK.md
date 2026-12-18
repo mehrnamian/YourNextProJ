@@ -84,8 +84,11 @@ installation is ready.
 
 ## Hand-label public repositories and compare results
 
-1. Select 20 public repositories and verify their demonstrated competencies yourself.
-   Do not label private repositories or infer labels without evidence.
+1. For the approved minimal full-cycle test, use the three registered public
+   repositories and verify their demonstrated competencies yourself. This is a
+   sample-size waiver from the original 20-repository plan to speed implementation;
+   it validates the end-to-end path but does not support a representative accuracy
+   claim. Do not label private repositories or infer labels without evidence.
 2. Copy `spikes/stage1/labels/template.yaml` to the ignored local file
    `spikes/stage1/labels/labels.yaml`.
 3. For each repository, enter its public GitHub URL and the verified competency keys.

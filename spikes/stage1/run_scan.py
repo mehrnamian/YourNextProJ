@@ -42,11 +42,7 @@ def main() -> int:
         with httpx.Client(timeout=httpx.Timeout(30.0), follow_redirects=False) as http:
             auth = GitHubAppAuth.from_environment(http)
             client = GitHubClient(auth, http, etag_cache, budget)
-            logging.basicConfig(
-                stream=sys.stdout,
-                level=logging.INFO,
-                format="%(message)s",
-            )
+            _configure_logging()
             result = scan_installation(
                 client,
                 signals,
@@ -62,6 +58,15 @@ def main() -> int:
     except (AuthenticationError, GitHubClientError, OSError, ValueError) as exc:
         safe_log("scan_failed", status="failed", error_class=type(exc).__name__)
         return 1
+
+
+def _configure_logging() -> None:
+    logging.basicConfig(
+        stream=sys.stdout,
+        level=logging.INFO,
+        format="%(message)s",
+    )
+    logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
 def _append_github_summary(job_id: str, result: ScanResult) -> None:

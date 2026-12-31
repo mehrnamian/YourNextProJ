@@ -1,0 +1,47 @@
+version: 1
+roles:
+  - key: backend-developer
+    name: Backend Developer
+    competencies:
+      - key: language-python
+        weight: 3
+      - key: api-fastapi
+        weight: 3
+      - key: api-django
+        weight: 2
+      - key: db-postgres
+        weight: 3
+      - key: db-redis
+        weight: 1
+      - key: api-graphql
+        weight: 2
+      - key: testing-python
+        weight: 2
+      - key: containers-docker
+        weight: 2
+      - key: ci-github-actions
+        weight: 1
+      - key: cloud-aws
+        weight: 1
+      - key: cloud-azure
+        weight: 1
+      - key: cloud-gcp
+        weight: 1
+
+  - key: frontend-developer
+    name: Frontend Developer
+    competencies:
+      - key: language-typescript
+        weight: 3
+      - key: frontend-react
+        weight: 3
+      - key: frontend-nextjs
+        weight: 2
+      - key: testing-js
+        weight: 2
+      - key: api-graphql
+        weight: 1
+      - key: ci-github-actions
+        weight: 1
+      - key: containers-docker
+        weight: 1

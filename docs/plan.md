@@ -115,6 +115,9 @@ coverage as none, weak, or solid; rank suggestions using gap weight, coverage sh
 and fit, with a bonus for projects addressing multiple gaps; build a golden set of ten
 consenting profiles; and optionally add a cached, feature-flagged LLM explanation.
 
+The initial roles are **backend developer** and **frontend developer**, defined in
+`taxonomy/roles-v1.yaml`.
+
 **Starting exit targets:** Identical input always produces identical output; at least
 70% of golden-set gaps are identified; at least 60% of the top five suggestions per
 profile are actionable on review; and every scoring change runs the golden set in CI
@@ -229,7 +232,6 @@ committed, rotate it before cleaning up the repository history.
 - Current free-tier limits for Workers AI or another LLM provider.
 - Availability of gradual Worker deployments on the free plan.
 - Current GitHub Actions limits for public repositories.
-- Which two roles should be used for Stage 2.
 
 ## Deferred work
 
